@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primer Principio de la Termodinámica — del razonamiento al cálculo · Procesos Industriales S9</title>
+<style>
+  :root{
+    --bg:#f8f7fb;
+    --ink:#1f2433;
+    --muted:#5b6373;
+    --card:#ffffff;
+    --border:#e3e1ea;
+    /* Conceptos */
+    --du:#6b3fa0;      /* morado — energía interna */
+    --du-soft:#ede4f6;
+    --qq:#c74d52;      /* rojo — calor */
+    --qq-soft:#fbe6e7;
+    --ww:#4b9d55;      /* verde — trabajo */
+    --ww-soft:#e3f2e6;
+    --sig:#1f7a8c;     /* teal — convención de signos */
+    --sig-soft:#e3f1f4;
+    /* Categorías de pregunta */
+    --dir:#6b3fa0;     /* morado para "dirección" (cualitativa) */
+    --dir-soft:#ede4f6;
+    --cal:#0f5132;     /* verde oscuro para "cálculo" (cuantitativa) */
+    --cal-soft:#e0efe6;
+    /* Estado */
+    --wrong:#b23a3a;
+    --wrong-soft:#fbe6e6;
+    --right:#2f7d4f;
+    --right-soft:#e4f2ea;
+    --accent:#5d2f92;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:28px 22px 64px}
+  header.hero{
+    background:linear-gradient(135deg,#5d2f92 0%,#8a4fb8 100%);
+    color:#fff;
+    padding:28px 26px;
+    border-radius:14px;
+    margin-bottom:28px;
+  }
+  header.hero h1{margin:0 0 6px 0;font-size:1.55rem;letter-spacing:-.01em}
+  header.hero .sub{opacity:.92;font-size:.98rem}
+  header.hero .meta{margin-top:12px;font-size:.82rem;opacity:.88}
+  h2{
+    margin:32px 0 12px 0;
+    font-size:1.2rem;
+    color:var(--accent);
+    border-bottom:2px solid var(--border);
+    padding-bottom:6px;
+  }
+  h3{margin:14px 0 6px 0;font-size:1rem}
+  p{margin:.4rem 0 .8rem 0}
+  .intro{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+  .intro .ec{
+    text-align:center;
+    background:#f4effa;border:1px dashed #c8b6e2;
+    border-radius:10px;padding:10px 14px;margin:14px 0 6px 0;
+    font-size:1.05rem;font-weight:600;color:var(--accent);
+    letter-spacing:.02em;
+  }
+  .intro .ec small{display:block;font-size:.78rem;color:var(--muted);font-weight:500;margin-top:4px}
+  .concept-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  @media(min-width:760px){.concept-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:1040px){.concept-grid{grid-template-columns:1fr 1fr 1fr 1fr}}
+  .concept{
+    border-radius:12px;
+    padding:14px 16px;
+    border:1px solid var(--border);
+    background:var(--card);
+    display:flex;flex-direction:column;gap:4px;
+  }
+  .concept .tag{
+    display:inline-block;
+    font-size:.72rem;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:3px 8px;
+    border-radius:999px;
+    width:fit-content;
+    margin-bottom:4px;
+  }
+  .concept.du{border-top:4px solid var(--du)}
+  .concept.du .tag{background:var(--du-soft);color:var(--du)}
+  .concept.qq{border-top:4px solid var(--qq)}
+  .concept.qq .tag{background:var(--qq-soft);color:var(--qq)}
+  .concept.ww{border-top:4px solid var(--ww)}
+  .concept.ww .tag{background:var(--ww-soft);color:var(--ww)}
+  .concept.sig{border-top:4px solid var(--sig)}
+  .concept.sig .tag{background:var(--sig-soft);color:var(--sig)}
+  .concept h3{margin:2px 0;font-size:.98rem}
+  .concept p{font-size:.9rem;margin:.2rem 0}
+  .concept .ex{
+    margin-top:6px;
+    font-size:.85rem;
+    color:var(--muted);
+    border-left:3px solid var(--border);
+    padding:3px 10px;
+  }
+  .hierarchy{
+    background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:16px 20px;margin-top:14px;
+  }
+  .hierarchy ol{margin:6px 0 0 1.1rem;padding:0}
+  .hierarchy li{margin:4px 0}
+  .hierarchy li b{color:var(--accent)}
+  .note{
+    background:#fffbea;border:1px solid #f3e2a0;border-left:5px solid #e0b73a;
+    border-radius:8px;padding:10px 14px;font-size:.92rem;margin-top:12px;
+  }
+
+  /* Tabla de referencia con los 4 gráficos */
+  .refgrid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+    margin:14px 0 4px 0;
+  }
+  @media(min-width:640px){.refgrid{grid-template-columns:repeat(4,1fr)}}
+  .refopt{
+    background:#fafafc;border:1px solid var(--border);border-radius:10px;
+    padding:8px 6px;text-align:center;
+  }
+  .refopt .lbl{
+    display:inline-block;font-weight:700;color:var(--accent);
+    font-size:.85rem;margin-bottom:4px;
+  }
+  .refopt svg{width:100%;height:auto;max-height:90px}
+  .refopt .desc{
+    font-size:.76rem;color:var(--muted);
+    margin-top:4px;line-height:1.3;
+  }
+  .refopt .desc b{color:var(--ink)}
+
+  /* Quiz */
+  .quiz-header{
+    display:flex;justify-content:space-between;align-items:center;
+    margin:28px 0 10px 0;flex-wrap:wrap;gap:8px;
+  }
+  .progress{
+    font-size:.88rem;color:var(--muted);
+    background:#fff;border:1px solid var(--border);border-radius:999px;padding:4px 12px;
+  }
+  .q{
+    background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:18px 20px;margin-bottom:14px;
+  }
+  .q .num{
+    display:inline-block;background:var(--accent);color:#fff;
+    font-size:.78rem;font-weight:700;letter-spacing:.05em;
+    padding:2px 10px;border-radius:999px;margin-bottom:8px;
+  }
+  .q .cathead{
+    display:inline-block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+    padding:2px 8px;border-radius:999px;margin-left:6px;font-weight:700;vertical-align:middle;
+  }
+  .q .cathead.dir{background:var(--dir-soft);color:var(--dir)}
+  .q .cathead.cal{background:var(--cal-soft);color:var(--cal)}
+  .q .stem{font-weight:600;margin-bottom:10px;color:var(--ink)}
+  .q .stem .situ{
+    display:inline-block;background:#f4effa;color:var(--accent);
+    font-weight:700;padding:1px 8px;border-radius:6px;margin-right:6px;font-size:.85rem;
+  }
+  .q .mini-ref{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+    margin:8px 0 12px 0;
+  }
+  .q .mini-ref .refopt{padding:4px 2px}
+  .q .mini-ref .refopt .lbl{font-size:.75rem;margin-bottom:1px}
+  .q .mini-ref .refopt svg{max-height:54px}
+  .q .mini-ref .refopt .desc{display:none}
+  .options{display:flex;flex-direction:column;gap:8px}
+  .opt{
+    border:1px solid var(--border);border-radius:10px;
+    padding:10px 14px;cursor:pointer;
+    display:flex;align-items:flex-start;gap:10px;
+    transition:background .15s ease,border-color .15s ease;
+    background:#fdfdfd;
+  }
+  .opt:hover{background:#f3f1f7;border-color:#c9bce0}
+  .opt input{margin-top:3px}
+  .opt .letter{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:22px;height:22px;border-radius:6px;
+    font-size:.78rem;font-weight:700;color:var(--muted);
+    background:#eef2ef;margin-top:1px;
+  }
+  .opt.selected{background:#efe6f6;border-color:#b59bd4}
+  .opt.correct{background:var(--right-soft);border-color:var(--right)}
+  .opt.wrong{background:var(--wrong-soft);border-color:var(--wrong)}
+  .opt.correct .letter{background:var(--right);color:#fff}
+  .opt.wrong .letter{background:var(--wrong);color:#fff}
+  .feedback{
+    margin-top:12px;padding:12px 14px;border-radius:10px;
+    font-size:.93rem;display:none;
+  }
+  .feedback.show{display:block}
+  .feedback.ok{background:var(--right-soft);border:1px solid var(--right);color:#1b4d30}
+  .feedback.ko{background:var(--wrong-soft);border:1px solid var(--wrong);color:#6c1f1f}
+  .feedback b.cat{
+    display:inline-block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+    padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:middle;
+  }
+  .feedback b.cat.dir{background:var(--dir-soft);color:var(--dir)}
+  .feedback b.cat.cal{background:var(--cal-soft);color:var(--cal)}
+
+  .controls{
+    display:flex;gap:10px;justify-content:space-between;align-items:center;
+    margin-top:18px;flex-wrap:wrap;
+  }
+  button{
+    font-family:inherit;font-size:.95rem;font-weight:600;
+    border-radius:10px;padding:10px 18px;cursor:pointer;border:none;
+  }
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#4a2575}
+  .btn-secondary{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+  .btn-secondary:hover{background:#f4effa}
+  button:disabled{opacity:.55;cursor:not-allowed}
+
+  .results{
+    background:#fff;border:1px solid var(--border);border-radius:14px;
+    padding:22px 24px;margin-top:18px;display:none;
+  }
+  .results.show{display:block}
+  .results .score{
+    font-size:2rem;font-weight:700;color:var(--accent);margin:0;
+  }
+  .results .bar{
+    height:12px;background:#eef2ef;border-radius:999px;overflow:hidden;margin:10px 0 14px 0;
+  }
+  .results .bar>span{
+    display:block;height:100%;background:linear-gradient(90deg,var(--du),var(--ww));
+    width:0;transition:width .6s ease;
+  }
+  .badge{
+    display:inline-block;font-size:.82rem;font-weight:600;
+    padding:4px 10px;border-radius:999px;margin-top:4px;
+  }
+  .badge.excellent{background:var(--right-soft);color:var(--right)}
+  .badge.ok{background:var(--sig-soft);color:var(--sig)}
+  .badge.low{background:#fbefda;color:#c8801a}
+
+  /* Descarga / reporte */
+  .download-block{
+    margin-top:18px;padding-top:16px;border-top:1px dashed var(--border);
+  }
+  .name-row{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;
+  }
+  .name-row label{font-size:.9rem;font-weight:600;color:var(--ink)}
+  .name-row input{
+    flex:1;min-width:180px;font-family:inherit;font-size:.95rem;
+    padding:8px 12px;border:1px solid var(--border);border-radius:8px;background:#fdfdfd;
+  }
+  .name-row input:focus{outline:none;border-color:var(--accent);background:#fff}
+  .download-actions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+  .download-actions button{font-size:.88rem;padding:8px 14px}
+  .download-hint{font-size:.82rem;color:var(--muted);margin-top:4px}
+  .copy-status{
+    display:inline-block;margin-left:8px;font-size:.85rem;color:var(--right);
+    font-weight:600;opacity:0;transition:opacity .25s ease;
+  }
+  .copy-status.show{opacity:1}
+
+  /* Reporte inline */
+  #report{
+    margin-top:18px;background:#fff;border:1px solid var(--border);border-radius:12px;
+    padding:22px 26px;display:none;
+  }
+  #report.show{display:block}
+  #report h2.report-title{
+    margin:0 0 4px 0;border:0;padding:0;color:var(--accent);font-size:1.2rem;
+  }
+  #report .report-meta{font-size:.9rem;color:var(--muted);margin:2px 0}
+  #report .report-score{
+    margin:10px 0 16px 0;padding:10px 14px;background:#f4effa;
+    border-left:4px solid var(--accent);border-radius:6px;font-weight:600;
+  }
+  #report .rq{
+    border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px;
+    page-break-inside:avoid;break-inside:avoid;
+  }
+  #report .rq.ok{border-left:4px solid var(--right)}
+  #report .rq.ko{border-left:4px solid var(--wrong)}
+  #report .rq-head{
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+    font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  #report .rq-head .num{background:var(--accent);color:#fff;padding:2px 8px;border-radius:999px}
+  #report .rq-head .cat{padding:2px 8px;border-radius:999px}
+  #report .rq-head .cat.dir{background:var(--dir-soft);color:var(--dir)}
+  #report .rq-head .cat.cal{background:var(--cal-soft);color:var(--cal)}
+  #report .rq-head .res.ok{color:var(--right)}
+  #report .rq-head .res.ko{color:var(--wrong)}
+  #report .rq-stem{font-weight:600;margin:4px 0 8px 0}
+  #report .rq-opts{list-style:none;padding:0;margin:0 0 8px 0}
+  #report .rq-opts li{padding:4px 8px;border-radius:6px;margin:3px 0;font-size:.92rem}
+  #report .rq-opts li.correct{background:var(--right-soft);color:#1b4d30}
+  #report .rq-opts li.wrong{background:var(--wrong-soft);color:#6c1f1f;text-decoration:line-through}
+  #report .rq-opts li b{margin-right:4px}
+  #report .rq-opts li .mark{font-weight:700;font-size:.78rem;margin-left:6px}
+  #report .rq-explain{
+    font-size:.9rem;background:#fafbfa;border-left:3px solid var(--border);
+    padding:6px 12px;border-radius:4px;
+  }
+
+  @media print{
+    body{background:#fff}
+    .wrap{max-width:none;padding:0}
+    body.submitted header.hero,
+    body.submitted .intro,
+    body.submitted .hierarchy,
+    body.submitted .quiz-header,
+    body.submitted #quiz,
+    body.submitted .controls,
+    body.submitted .download-block,
+    body.submitted footer,
+    body.submitted .results>:not(#report){display:none !important}
+    body.submitted .results{border:0;padding:0;margin:0;background:#fff}
+    body.submitted #report{border:0;padding:0;margin:0}
+    body.submitted #report .rq{box-shadow:none}
+  }
+
+  footer{margin-top:32px;font-size:.82rem;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Primer Principio de la Termodinámica: del razonamiento al cálculo</h1>
+  <div class="sub">Actividad autoinstructiva · Procesos Industriales — Semana 9</div>
+  <div class="meta">Duración estimada: 25 min · Lee el marco conceptual, repasa la convención de signos y responde las 10 preguntas (5 de razonamiento cualitativo + 5 de cálculo). Recibirás retroalimentación inmediata tras cada respuesta.</div>
+</header>
+
+<section class="intro">
+  <p>En esta semana escribimos por primera vez un <b>balance de energía</b> para un sistema cerrado y estacionario. Las tres cantidades protagonistas son <b>ΔU</b> (variación de energía interna), <b>Q</b> (calor) y <b>W</b> (trabajo). Su relación es el <b>Primer Principio de la Termodinámica</b>:</p>
+
+  <div class="ec">ΔU = Q − W
+    <small>válida para sistema cerrado, sin cambios de energía cinética ni potencial</small>
+  </div>
+
+  <p>La dificultad no está en la fórmula en sí, sino en <b>leer correctamente el enunciado</b>: saber si Q y W <i>entran</i> o <i>salen</i> del sistema, y traducir eso al <b>signo</b> que les corresponde según la convención adoptada en el curso.</p>
+
+  <div class="concept-grid">
+    <div class="concept du">
+      <span class="tag">ΔU · energía interna</span>
+      <h3>Lo que el sistema acumula</h3>
+      <p>Variación de la energía cinética microscópica del sistema (movimiento aleatorio de sus partículas). Es una propiedad <b>del sistema</b>, no de su frontera.</p>
+      <div class="ex"><b>Signo:</b> ΔU &gt; 0 si el sistema gana energía interna; ΔU &lt; 0 si la pierde.</div>
+    </div>
+
+    <div class="concept qq">
+      <span class="tag">Q · calor</span>
+      <h3>Transferencia por ΔT</h3>
+      <p>Energía que cruza la frontera <b>por diferencia de temperatura</b> entre el sistema y su entorno. Existe solo <i>durante</i> el proceso.</p>
+      <div class="ex"><b>Convención:</b> Q &gt; 0 si el calor es <b>entregado al sistema</b>; Q &lt; 0 si el sistema <b>cede calor</b>.</div>
+    </div>
+
+    <div class="concept ww">
+      <span class="tag">W · trabajo</span>
+      <h3>Transferencia por fuerza</h3>
+      <p>Energía asociada a una fuerza externa que produce un desplazamiento. Típicamente, expansión/compresión de un gas o trabajo mecánico con agitador, pistón o eje.</p>
+      <div class="ex"><b>Convención:</b> W &gt; 0 si el sistema <b>realiza</b> trabajo sobre el entorno; W &lt; 0 si el <b>entorno realiza</b> trabajo sobre el sistema.</div>
+    </div>
+
+    <div class="concept sig">
+      <span class="tag">Convención de signos</span>
+      <h3>Leer el enunciado con cuidado</h3>
+      <p>"Al sistema se le entrega calor" → Q &gt; 0. "El sistema produce trabajo" → W &gt; 0. "Al sistema se le entrega trabajo" → W &lt; 0 (el sistema recibe). "El sistema pierde calor" → Q &lt; 0.</p>
+      <div class="ex"><b>Regla:</b> traduce cada frase del enunciado a un signo <i>antes</i> de sustituir en ΔU = Q − W.</div>
+    </div>
+  </div>
+</section>
+
+<div class="hierarchy">
+  <h3 style="margin-top:0;color:var(--accent)">Los 4 diagramas que usarás en las situaciones</h3>
+  <p style="margin:.2rem 0 .4rem 0">Cada situación puede representarse con uno de estos 4 esquemas. La flecha <b style="color:var(--qq)">roja</b> representa el calor Q y la flecha <b style="color:var(--ww)">verde</b> representa el trabajo W. La dirección de la flecha indica si entra o sale del sistema (caja azul).</p>
+
+  <div class="refgrid">
+    <div class="refopt">
+      <span class="lbl">(A)</span>
+      <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg" aria-label="Opción A">
+        <rect x="70" y="15" width="60" height="50" rx="6" ry="6" fill="#3d6cb9" stroke="#2a4d85" stroke-width="1.5"/>
+        <path d="M 5 30 L 55 30 L 55 22 L 70 40 L 55 58 L 55 50 L 5 50 Z" fill="#7cba58" stroke="#4e8135" stroke-width="1.5"/>
+        <path d="M 130 30 L 175 30 L 175 22 L 195 40 L 175 58 L 175 50 L 130 50 Z" fill="#c74d52" stroke="#8a2f33" stroke-width="1.5"/>
+        <text x="30" y="43" font-size="9" fill="#fff" font-weight="bold" text-anchor="middle">TRABAJO</text>
+        <text x="158" y="43" font-size="9" fill="#fff" font-weight="bold" text-anchor="middle">CALOR</text>
+      </svg>
+      <div class="desc"><b>W entra</b>, <b>Q sale</b></div>
+    </div>
+    <div class="refopt">
+      <span class="lbl">(B)</span>
+      <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg" aria-label="Opción B">
+        <rect x="70" y="15" width="60" height="50" rx="6" ry="6" fill="#3d6cb9" stroke="#2a4d85" stroke-width="1.5"/>
+        <path d="M 5 30 L 55 30 L 55 22 L 70 40 L 55 58 L 55 50 L 5 50 Z" fill="#c74d52" stroke="#8a2f33" stroke-width="1.5"/>
+        <path d="M 130 30 L 175 30 L 175 22 L 195 40 L 175 58 L 175 50 L 130 50 Z" fill="#7cba58" stroke="#4e8135" stroke-width="1.5"/>
+      </svg>
+      <div class="desc"><b>Q entra</b>, <b>W sale</b></div>
+    </div>
+    <div class="refopt">
+      <span class="lbl">(C)</span>
+      <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg" aria-label="Opción C">
+        <rect x="70" y="15" width="60" height="50" rx="6" ry="6" fill="#3d6cb9" stroke="#2a4d85" stroke-width="1.5"/>
+        <path d="M 5 30 L 55 30 L 55 22 L 70 40 L 55 58 L 55 50 L 5 50 Z" fill="#c74d52" stroke="#8a2f33" stroke-width="1.5"/>
+        <path d="M 195 30 L 145 30 L 145 22 L 130 40 L 145 58 L 145 50 L 195 50 Z" fill="#7cba58" stroke="#4e8135" stroke-width="1.5"/>
+      </svg>
+      <div class="desc"><b>Q entra</b>, <b>W entra</b></div>
+    </div>
+    <div class="refopt">
+      <span class="lbl">(D)</span>
+      <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg" aria-label="Opción D">
+        <rect x="70" y="15" width="60" height="50" rx="6" ry="6" fill="#3d6cb9" stroke="#2a4d85" stroke-width="1.5"/>
+        <path d="M 70 30 L 20 30 L 20 22 L 5 40 L 20 58 L 20 50 L 70 50 Z" fill="#c74d52" stroke="#8a2f33" stroke-width="1.5"/>
+        <path d="M 130 30 L 175 30 L 175 22 L 195 40 L 175 58 L 175 50 L 130 50 Z" fill="#7cba58" stroke="#4e8135" stroke-width="1.5"/>
+      </svg>
+      <div class="desc"><b>Q sale</b>, <b>W sale</b></div>
+    </div>
+  </div>
+
+  <div class="note"><b>Trampa frecuente:</b> "<i>Al sistema se le entregan 225 kJ <u>en forma de trabajo</u></i>" <b>no</b> significa W = +225. Significa que el trabajo entra al sistema, por lo tanto <b>W = −225 kJ</b> (en la convención Q&gt;0 entra, W&gt;0 lo realiza el sistema). Traduce siempre la dirección de la frase al signo <b>antes</b> de calcular.</div>
+</div>
+
+<div class="quiz-header">
+  <h2 style="margin:0;border:0">Preguntas</h2>
+  <div class="progress" id="progress">0 / 10 respondidas</div>
+</div>
+
+<form id="quiz"></form>
+
+<div class="controls">
+  <button type="button" class="btn-secondary" id="resetBtn">Reiniciar</button>
+  <button type="button" class="btn-primary" id="submitBtn">Ver resultado</button>
+</div>
+
+<section class="results" id="results">
+  <p class="score" id="scoreText">0 / 10</p>
+  <div class="bar"><span id="scoreBar"></span></div>
+  <p id="scoreMsg"></p>
+  <p style="margin-top:10px">Revisa la retroalimentación de cada pregunta para afianzar el criterio. Recuerda: <b>primero razona la dirección → después sustituye con signo → recién entonces calcula</b>.</p>
+
+  <div class="download-block">
+    <div class="name-row">
+      <label for="studentName">Tu nombre (opcional, para el reporte):</label>
+      <input id="studentName" type="text" placeholder="Ej. María Pérez" maxlength="80">
+    </div>
+    <div class="download-actions">
+      <button type="button" class="btn-primary" id="openReportBtn">Abrir reporte en nueva pestaña</button>
+      <button type="button" class="btn-secondary" id="copyReportBtn">Copiar reporte al portapapeles</button>
+      <button type="button" class="btn-secondary" id="downloadReportBtn">Descargar archivo (.html)</button>
+      <span class="copy-status" id="copyStatus">¡Copiado!</span>
+    </div>
+    <p class="download-hint">
+      Si Canvas bloquea la descarga o la nueva pestaña, usa <b>Copiar al portapapeles</b> y pega el reporte en Word, Google Docs o tu correo. Allí podrás guardarlo como PDF. Como respaldo, abajo tienes el reporte completo y puedes imprimir esta página (<b>Ctrl/⌘ + P</b>): solo se imprimirá el reporte.
+    </p>
+  </div>
+
+  <div id="report"></div>
+</section>
+
+<footer>Actividad diseñada para el curso Procesos Industriales — Ingeniería Civil Industrial, UNAB.</footer>
+</div>
+
+<script>
+/* SVGs reutilizables para los mini-diagramas dentro de cada pregunta cualitativa */
+const SVG_REF = `
+  <div class="mini-ref">
+    <div class="refopt"><span class="lbl">(A)</span>
+      <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+        <rect x="70" y="15" width="60" height="50" rx="6" ry="6" fill="#3d6cb9" stroke="#2a4d85" stroke-width="1.5"/>
+        <path d="M 5 30 L 55 30 L 55 22 L 70 40 L 55 58 L 55 50 L 5 50 Z" fill="#7cba58" stroke="#4e8135" stroke-width="1.5"/>
+        <path d="M 130 30 L 175 30 L 175 22 L 195 40 L 175 58 L 175 50 L 130 50 Z" fill="#c74d52" stroke="#8a2f33" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="refopt"><span class="lbl">(B)</span>
+      <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+        <rect x="70" y="15" width="60" height="50" rx="6" ry="6" fill="#3d6cb9" stroke="#2a4d85" stroke-width="1.5"/>
+        <path d="M 5 30 L 55 30 L 55 22 L 70 40 L 55 58 L 55 50 L 5 50 Z" fill="#c74d52" stroke="#8a2f33" stroke-width="1.5"/>
+        <path d="M 130 30 L 175 30 L 175 22 L 195 40 L 175 58 L 175 50 L 130 50 Z" fill="#7cba58" stroke="#4e8135" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="refopt"><span class="lbl">(C)</span>
+      <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+        <rect x="70" y="15" width="60" height="50" rx="6" ry="6" fill="#3d6cb9" stroke="#2a4d85" stroke-width="1.5"/>
+        <path d="M 5 30 L 55 30 L 55 22 L 70 40 L 55 58 L 55 50 L 5 50 Z" fill="#c74d52" stroke="#8a2f33" stroke-width="1.5"/>
+        <path d="M 195 30 L 145 30 L 145 22 L 130 40 L 145 58 L 145 50 L 195 50 Z" fill="#7cba58" stroke="#4e8135" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="refopt"><span class="lbl">(D)</span>
+      <svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg">
+        <rect x="70" y="15" width="60" height="50" rx="6" ry="6" fill="#3d6cb9" stroke="#2a4d85" stroke-width="1.5"/>
+        <path d="M 70 30 L 20 30 L 20 22 L 5 40 L 20 58 L 20 50 L 70 50 Z" fill="#c74d52" stroke="#8a2f33" stroke-width="1.5"/>
+        <path d="M 130 30 L 175 30 L 175 22 L 195 40 L 175 58 L 175 50 L 130 50 Z" fill="#7cba58" stroke="#4e8135" stroke-width="1.5"/>
+      </svg>
+    </div>
+  </div>
+`;
+
+const QUESTIONS = [
+  /* S1 — cualitativa */
+  {
+    stem: '<span class="situ">Situación 1</span> A un sistema cerrado se le entregan 200 kJ de calor para que produzca 225 kJ de trabajo. ¿Cuál de los diagramas representa mejor esta situación?',
+    diagram: true,
+    options: [
+      "(A) El trabajo entra al sistema y el calor sale.",
+      "(B) El calor entra al sistema y el trabajo sale.",
+      "(C) Calor y trabajo entran ambos al sistema.",
+      "(D) Calor y trabajo salen ambos del sistema."
+    ],
+    correct: 1,
+    cat: "dir",
+    explain: '"Se le <b>entregan</b> 200 kJ de calor" → Q entra (Q = +200 kJ). "<b>Produce</b> 225 kJ de trabajo" → W sale (W = +225 kJ). El diagrama estándar con Q entrando por la izquierda y W saliendo por la derecha es <b>(B)</b>.'
+  },
+  /* S1 — cuantitativa */
+  {
+    stem: '<span class="situ">Situación 1</span> Con los mismos datos de la Situación 1 (Q = +200 kJ entregado al sistema, W = +225 kJ realizado por el sistema), ¿cuánto vale la variación de energía interna ΔU?',
+    options: [
+      "ΔU = +425 kJ",
+      "ΔU = −25 kJ",
+      "ΔU = +25 kJ",
+      "ΔU = −425 kJ"
+    ],
+    correct: 1,
+    cat: "cal",
+    explain: 'ΔU = Q − W = (+200) − (+225) = <b>−25 kJ</b>. El signo negativo indica que el sistema <b>pierde energía interna</b>: produjo más trabajo del que recibió en forma de calor, por lo tanto echó mano de su propia energía interna para cubrir la diferencia.'
+  },
+  /* S2 — cualitativa */
+  {
+    stem: '<span class="situ">Situación 2</span> A un sistema cerrado se le entrega una cantidad de calor de 175 kJ, siendo <b>nula</b> su variación de energía interna. ¿Cuál es el diagrama que mejor representa la situación?',
+    diagram: true,
+    options: [
+      "(B) El calor entra al sistema y el trabajo sale.",
+      "(A) El trabajo entra al sistema y el calor sale.",
+      "(C) Calor y trabajo entran ambos al sistema.",
+      "(D) Calor y trabajo salen ambos del sistema."
+    ],
+    correct: 0,
+    cat: "dir",
+    explain: 'Q entra (Q = +175 kJ) y ΔU = 0. Por el Primer Principio, ΔU = Q − W ⇒ W = Q = +175 kJ, es decir, el sistema <b>produce trabajo</b> (W sale). Q entra + W sale = diagrama <b>(B)</b>. Todo el calor recibido se transforma íntegramente en trabajo: el sistema actúa como convertidor perfecto.'
+  },
+  /* S2 — cuantitativa */
+  {
+    stem: '<span class="situ">Situación 2</span> Con los datos de la Situación 2 (Q = +175 kJ, ΔU = 0), ¿cuánto trabajo produce el sistema?',
+    options: [
+      "W = 0 kJ (no produce trabajo porque ΔU es nula)",
+      "W = +175 kJ (el sistema produce trabajo hacia el entorno)",
+      "W = −175 kJ (el sistema recibe trabajo del entorno)",
+      "W = +350 kJ (suma del calor entregado y la variación nula)"
+    ],
+    correct: 1,
+    cat: "cal",
+    explain: 'Despejando de ΔU = Q − W: W = Q − ΔU = (+175) − 0 = <b>+175 kJ</b>. La trampa es confundir ΔU = 0 con "no pasa nada": en realidad el sistema intercambia energía con el entorno (Q entra, W sale), pero el neto sobre su energía interna es cero.'
+  },
+  /* S3 — cualitativa */
+  {
+    stem: '<span class="situ">Situación 3</span> La variación de energía interna de un sistema cerrado es de 100 kJ, y el sistema produce un trabajo de 50 kJ. ¿Cuál es el diagrama que mejor representa la situación?',
+    diagram: true,
+    options: [
+      "(D) Calor y trabajo salen ambos del sistema.",
+      "(C) Calor y trabajo entran ambos al sistema.",
+      "(B) El calor entra al sistema y el trabajo sale.",
+      "(A) El trabajo entra al sistema y el calor sale."
+    ],
+    correct: 2,
+    cat: "dir",
+    explain: 'W = +50 kJ (el sistema produce trabajo, W sale). Si ΔU = +100 kJ (la energía interna aumenta) y además sale trabajo, el calor <b>debe entrar</b> (Q = ΔU + W = +150 kJ). Diagrama <b>(B)</b>: Q entra y W sale.'
+  },
+  /* S3 — cuantitativa */
+  {
+    stem: '<span class="situ">Situación 3</span> Con los datos de la Situación 3 (ΔU = +100 kJ, W = +50 kJ), ¿cuánto calor recibe el sistema?',
+    options: [
+      "Q = +50 kJ (igual al trabajo producido)",
+      "Q = +100 kJ (igual a la variación de energía interna)",
+      "Q = +150 kJ (el sistema recibe calor del entorno)",
+      "Q = −50 kJ (el sistema cede calor al entorno)"
+    ],
+    correct: 2,
+    cat: "cal",
+    explain: 'ΔU = Q − W ⇒ Q = ΔU + W = (+100) + (+50) = <b>+150 kJ</b>. El positivo indica que Q <b>entra</b>: el sistema absorbe 150 kJ de calor; de ellos, 50 kJ salen como trabajo y 100 kJ quedan acumulados como aumento de energía interna.'
+  },
+  /* S4 — cualitativa */
+  {
+    stem: '<span class="situ">Situación 4</span> A un sistema cerrado se le entregan 225 kJ <b>en forma de trabajo</b> y su variación de energía interna es de 200 kJ. ¿Cuál es el diagrama que mejor representa la situación?',
+    diagram: true,
+    options: [
+      "(B) El calor entra al sistema y el trabajo sale.",
+      "(C) Calor y trabajo entran ambos al sistema.",
+      "(A) El trabajo entra al sistema y el calor sale.",
+      "(D) Calor y trabajo salen ambos del sistema."
+    ],
+    correct: 2,
+    cat: "dir",
+    explain: '"Se le <b>entregan</b> 225 kJ en forma de trabajo" → W entra (W = −225 kJ). ΔU = +200 kJ (aumenta). Como entra más trabajo del que se queda acumulado, el exceso <b>sale como calor</b>: Q = ΔU + W = 200 + (−225) = −25 kJ, es decir, Q sale. Diagrama <b>(A)</b>: W entra por la izquierda, Q sale por la derecha.'
+  },
+  /* S4 — cuantitativa */
+  {
+    stem: '<span class="situ">Situación 4</span> Con los datos de la Situación 4 (W = −225 kJ porque el trabajo entra; ΔU = +200 kJ), ¿cuánto calor intercambia el sistema con el entorno?',
+    options: [
+      "Q = +425 kJ (el sistema absorbe calor)",
+      "Q = −25 kJ (el sistema cede calor al entorno)",
+      "Q = +25 kJ (el sistema recibe calor del entorno)",
+      "Q = −425 kJ (el sistema cede una gran cantidad de calor)"
+    ],
+    correct: 1,
+    cat: "cal",
+    explain: 'Q = ΔU + W = (+200) + (−225) = <b>−25 kJ</b>. El sistema <b>cede</b> 25 kJ de calor: de los 225 kJ que recibió como trabajo, solo 200 se acumulan como energía interna; los 25 kJ sobrantes escapan en forma de calor.'
+  },
+  /* S5 — cualitativa */
+  {
+    stem: '<span class="situ">Situación 5</span> La variación de energía interna para un sistema cerrado es de −75 kJ cuando éste <b>pierde</b> 85 kJ de calor hacia el exterior. ¿Cuál es el diagrama que mejor representa la situación?',
+    diagram: true,
+    options: [
+      "(D) Calor y trabajo salen ambos del sistema.",
+      "(B) El calor entra al sistema y el trabajo sale.",
+      "(A) El trabajo entra al sistema y el calor sale.",
+      "(C) Calor y trabajo entran ambos al sistema."
+    ],
+    correct: 2,
+    cat: "dir",
+    explain: '"<b>Pierde</b> 85 kJ de calor" → Q sale (Q = −85 kJ). ΔU = −75 kJ. Despejando: W = Q − ΔU = (−85) − (−75) = −10 kJ, es decir, W <b>entra</b>. El entorno realiza 10 kJ de trabajo sobre el sistema, pero el sistema pierde 85 kJ de calor; el balance neto es que ΔU disminuye en 75 kJ. Diagrama <b>(A)</b>: W entra, Q sale.'
+  },
+  /* S5 — cuantitativa */
+  {
+    stem: '<span class="situ">Situación 5</span> Con los datos de la Situación 5 (ΔU = −75 kJ; Q = −85 kJ porque el sistema cede calor), ¿cuánto trabajo realiza el sistema?',
+    options: [
+      "W = −160 kJ (el entorno realiza un gran trabajo sobre el sistema)",
+      "W = +10 kJ (el sistema realiza un pequeño trabajo positivo)",
+      "W = +160 kJ (el sistema realiza trabajo sobre el entorno)",
+      "W = −10 kJ (el entorno realiza trabajo sobre el sistema)"
+    ],
+    correct: 3,
+    cat: "cal",
+    explain: 'W = Q − ΔU = (−85) − (−75) = <b>−10 kJ</b>. El signo negativo indica que el sistema <b>recibe</b> trabajo del entorno (no lo realiza): en otras palabras, el sistema está siendo comprimido o agitado con 10 kJ de trabajo externo, mientras pierde 85 kJ de calor al entorno.'
+  }
+];
+
+const CAT_NAMES = {dir:'Razonamiento', cal:'Cálculo'};
+const LETTERS = ['A','B','C','D'];
+
+const form = document.getElementById('quiz');
+const progress = document.getElementById('progress');
+const submitBtn = document.getElementById('submitBtn');
+const resetBtn = document.getElementById('resetBtn');
+const results = document.getElementById('results');
+const scoreText = document.getElementById('scoreText');
+const scoreBar = document.getElementById('scoreBar');
+const scoreMsg = document.getElementById('scoreMsg');
+
+function render(){
+  form.innerHTML = '';
+  QUESTIONS.forEach((q, i) => {
+    const optsHtml = q.options.map((o, j) => `
+      <label class="opt" data-q="${i}" data-o="${j}">
+        <span class="letter">${LETTERS[j]}</span>
+        <input type="radio" name="q${i}" value="${j}" style="display:none">
+        <span>${o}</span>
+      </label>
+    `).join('');
+    const diagramHtml = q.diagram ? SVG_REF : '';
+    form.insertAdjacentHTML('beforeend', `
+      <div class="q" id="q${i}">
+        <span class="num">Pregunta ${i+1} de ${QUESTIONS.length}</span>
+        <span class="cathead ${q.cat}">${CAT_NAMES[q.cat]}</span>
+        <div class="stem">${q.stem}</div>
+        ${diagramHtml}
+        <div class="options">${optsHtml}</div>
+        <div class="feedback" id="fb${i}"></div>
+      </div>
+    `);
+  });
+
+  document.querySelectorAll('.opt').forEach(el => {
+    el.addEventListener('click', (e) => {
+      const qi = parseInt(el.dataset.q,10);
+      const oi = parseInt(el.dataset.o,10);
+      selectOption(qi, oi);
+    });
+  });
+}
+
+const answered = new Array(QUESTIONS.length).fill(null);
+
+function selectOption(qi, oi){
+  if(answered[qi] !== null) return;
+  answered[qi] = oi;
+  const q = QUESTIONS[qi];
+  const opts = document.querySelectorAll(`.opt[data-q="${qi}"]`);
+  opts.forEach(el => {
+    const j = parseInt(el.dataset.o,10);
+    el.style.cursor = 'default';
+    if(j === q.correct) el.classList.add('correct');
+    if(j === oi && j !== q.correct) el.classList.add('wrong');
+  });
+  const fb = document.getElementById('fb'+qi);
+  const ok = (oi === q.correct);
+  fb.className = 'feedback show ' + (ok ? 'ok' : 'ko');
+  fb.innerHTML = `
+    <div style="margin-bottom:4px">
+      <b class="cat ${q.cat}">${CAT_NAMES[q.cat]}</b>
+      <b>${ok ? '¡Correcto!' : 'Respuesta incorrecta.'}</b>
+    </div>
+    ${q.explain}
+  `;
+  updateProgress();
+}
+
+function updateProgress(){
+  const n = answered.filter(x => x !== null).length;
+  progress.textContent = `${n} / ${QUESTIONS.length} respondidas`;
+}
+
+submitBtn.addEventListener('click', () => {
+  const n = answered.filter(x => x !== null).length;
+  if(n < QUESTIONS.length){
+    const first = answered.findIndex(x => x === null);
+    document.getElementById('q'+first).scrollIntoView({behavior:'smooth', block:'center'});
+    alert(`Te faltan ${QUESTIONS.length - n} pregunta(s) por responder.`);
+    return;
+  }
+  let score = 0;
+  answered.forEach((a,i) => { if(a === QUESTIONS[i].correct) score++; });
+  const pct = Math.round(score*100/QUESTIONS.length);
+  scoreText.textContent = `${score} / ${QUESTIONS.length}  ·  ${pct}%`;
+  scoreBar.style.width = pct + '%';
+  let badge, msg;
+  if(score >= 9){
+    badge = '<span class="badge excellent">Excelente dominio</span>';
+    msg = 'Identificas con claridad la dirección de Q y W, traduces los enunciados a signos correctos y aplicas ΔU = Q − W sin confusiones. Estás listo/a para los ejemplos del taller en parejas.';
+  } else if(score >= 7){
+    badge = '<span class="badge ok">Buen manejo, con matices por afinar</span>';
+    msg = 'Manejas bien los casos estándar. Revisa especialmente las <b>Situaciones 4 y 5</b>, donde el trabajo o el calor entran al sistema (signo negativo): ahí se concentran los errores más frecuentes.';
+  } else {
+    badge = '<span class="badge low">Conviene repasar la convención de signos</span>';
+    msg = 'Vuelve a leer el marco conceptual y la trampa frecuente: "se le entrega trabajo" ≠ W positivo. Practica <b>traducir cada frase del enunciado al signo</b> (entra → ¿qué signo?) <b>antes</b> de sustituir en ΔU = Q − W.';
+  }
+  scoreMsg.innerHTML = badge + '<br>' + msg;
+  results.classList.add('show');
+  document.body.classList.add('submitted');
+  renderInlineReport();
+  results.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+resetBtn.addEventListener('click', () => {
+  if(confirm('¿Reiniciar la actividad? Se borrarán tus respuestas.')){
+    for(let i=0;i<answered.length;i++) answered[i]=null;
+    results.classList.remove('show');
+    document.body.classList.remove('submitted');
+    const rep = document.getElementById('report');
+    rep.classList.remove('show');
+    rep.innerHTML = '';
+    render();
+    updateProgress();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+});
+
+function stripTags(s){
+  return String(s).replace(/<[^>]+>/g, '');
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function reportStats(){
+  let score = 0;
+  answered.forEach((a,i) => { if(a === QUESTIONS[i].correct) score++; });
+  return {
+    score,
+    total: QUESTIONS.length,
+    pct: Math.round(score*100/QUESTIONS.length),
+    name: (document.getElementById('studentName')?.value || '').trim() || 'Estudiante',
+    date: new Date().toLocaleDateString('es-CL', {year:'numeric', month:'long', day:'numeric'})
+  };
+}
+
+function renderInlineReport(){
+  const rep = document.getElementById('report');
+  const s = reportStats();
+  let html = `
+    <h2 class="report-title">Reporte — Primer Principio de la Termodinámica</h2>
+    <p class="report-meta"><b>Estudiante:</b> ${escapeHtml(s.name)} · <b>Fecha:</b> ${s.date}</p>
+    <p class="report-meta">Procesos Industriales · UNAB · Semana 9</p>
+    <div class="report-score">Puntaje obtenido: ${s.score} / ${s.total} &nbsp;·&nbsp; ${s.pct}%</div>
+  `;
+  QUESTIONS.forEach((q,i) => {
+    const userAns = answered[i];
+    const ok = userAns === q.correct;
+    html += `
+      <div class="rq ${ok?'ok':'ko'}">
+        <div class="rq-head">
+          <span class="num">Pregunta ${i+1}</span>
+          <span class="cat ${q.cat}">${CAT_NAMES[q.cat]}</span>
+          <span class="res ${ok?'ok':'ko'}">${ok?'✓ Correcta':'✗ Incorrecta'}</span>
+        </div>
+        <div class="rq-stem">${q.stem}</div>
+        <ul class="rq-opts">
+          ${q.options.map((o,j) => {
+            let cls = '';
+            let mark = '';
+            if(j === q.correct){ cls = 'correct'; mark = '<span class="mark">✓ Correcta</span>'; }
+            if(j === userAns && j !== q.correct){ cls = 'wrong'; mark = '<span class="mark">← Tu respuesta</span>'; }
+            if(j === userAns && j === q.correct){ mark = '<span class="mark">← Tu respuesta (correcta)</span>'; }
+            return `<li class="${cls}"><b>${LETTERS[j]}.</b> ${escapeHtml(o)}${mark}</li>`;
+          }).join('')}
+        </ul>
+        <div class="rq-explain"><b>Explicación:</b> ${q.explain}</div>
+      </div>
+    `;
+  });
+  rep.innerHTML = html;
+  rep.classList.add('show');
+}
+
+function buildStandaloneHtml(){
+  const s = reportStats();
+  const css = `
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2433;max-width:820px;margin:24px auto;padding:0 20px;line-height:1.5}
+    h1{color:#5d2f92;margin:0 0 4px 0;font-size:1.3rem}
+    .meta{color:#5b6373;font-size:.92rem;margin:2px 0}
+    .score{background:#f4effa;border-left:4px solid #5d2f92;padding:10px 14px;border-radius:6px;font-weight:600;margin:14px 0}
+    .rq{border:1px solid #e3e1ea;border-radius:10px;padding:14px 16px;margin-bottom:12px;page-break-inside:avoid;break-inside:avoid}
+    .rq.ok{border-left:4px solid #2f7d4f}
+    .rq.ko{border-left:4px solid #b23a3a}
+    .rq-head{font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px;display:flex;gap:6px;flex-wrap:wrap}
+    .rq-head .num{background:#5d2f92;color:#fff;padding:2px 8px;border-radius:999px}
+    .rq-head .cat{padding:2px 8px;border-radius:999px}
+    .rq-head .cat.dir{background:#ede4f6;color:#6b3fa0}
+    .rq-head .cat.cal{background:#e0efe6;color:#0f5132}
+    .rq-head .res.ok{color:#2f7d4f}
+    .rq-head .res.ko{color:#b23a3a}
+    .rq-stem{font-weight:600;margin:4px 0 8px 0}
+    .rq-opts{list-style:none;padding:0;margin:0 0 8px 0}
+    .rq-opts li{padding:4px 8px;border-radius:6px;margin:3px 0;font-size:.92rem}
+    .rq-opts li.correct{background:#e4f2ea;color:#1b4d30}
+    .rq-opts li.wrong{background:#fbe6e6;color:#6c1f1f;text-decoration:line-through}
+    .rq-opts li b{margin-right:4px}
+    .rq-opts .mark{font-weight:700;font-size:.78rem;margin-left:6px}
+    .rq-explain{font-size:.9rem;background:#fafbfa;border-left:3px solid #e3e1ea;padding:6px 12px;border-radius:4px}
+    .topbar{position:sticky;top:0;background:#fff;border-bottom:1px solid #e3e1ea;padding:12px 20px;margin:-24px -20px 14px -20px;display:flex;gap:8px;z-index:10}
+    .topbar button{font-family:inherit;font-size:.9rem;font-weight:600;padding:8px 14px;border-radius:8px;border:none;cursor:pointer}
+    .topbar .p{background:#5d2f92;color:#fff}
+    .topbar .s{background:#fff;color:#5d2f92;border:1px solid #5d2f92}
+    @media print{.topbar{display:none}body{margin:0}}
+  `;
+  let body = `
+    <h1>Primer Principio de la Termodinámica — Reporte</h1>
+    <p class="meta"><b>Estudiante:</b> ${escapeHtml(s.name)} · <b>Fecha:</b> ${s.date}</p>
+    <p class="meta">Procesos Industriales · UNAB · Semana 9</p>
+    <div class="score">Puntaje obtenido: ${s.score} / ${s.total} · ${s.pct}%</div>
+  `;
+  QUESTIONS.forEach((q,i) => {
+    const userAns = answered[i];
+    const ok = userAns === q.correct;
+    body += `
+      <div class="rq ${ok?'ok':'ko'}">
+        <div class="rq-head">
+          <span class="num">Pregunta ${i+1}</span>
+          <span class="cat ${q.cat}">${CAT_NAMES[q.cat]}</span>
+          <span class="res ${ok?'ok':'ko'}">${ok?'✓ Correcta':'✗ Incorrecta'}</span>
+        </div>
+        <div class="rq-stem">${q.stem}</div>
+        <ul class="rq-opts">
+          ${q.options.map((o,j) => {
+            let cls = ''; let mark = '';
+            if(j === q.correct){ cls = 'correct'; mark = '<span class="mark">✓ Correcta</span>'; }
+            if(j === userAns && j !== q.correct){ cls = 'wrong'; mark = '<span class="mark">← Tu respuesta</span>'; }
+            if(j === userAns && j === q.correct){ mark = '<span class="mark">← Tu respuesta (correcta)</span>'; }
+            return `<li class="${cls}"><b>${LETTERS[j]}.</b> ${escapeHtml(o)}${mark}</li>`;
+          }).join('')}
+        </ul>
+        <div class="rq-explain"><b>Explicación:</b> ${q.explain}</div>
+      </div>
+    `;
+  });
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Reporte — ${escapeHtml(s.name)}</title><style>${css}</style></head><body>
+    <div class="topbar">
+      <button class="p" onclick="window.print()">Imprimir / Guardar como PDF</button>
+      <button class="s" onclick="window.close()">Cerrar</button>
+    </div>
+    ${body}
+  </body></html>`;
+}
+
+function buildPlainText(){
+  const s = reportStats();
+  const sep = '='.repeat(62);
+  const dash = '-'.repeat(62);
+  let t = 'PRIMER PRINCIPIO DE LA TERMODINÁMICA\n';
+  t += 'Actividad autoinstructiva — Procesos Industriales · UNAB · Semana 9\n';
+  t += sep + '\n';
+  t += `Estudiante: ${s.name}\n`;
+  t += `Fecha: ${s.date}\n`;
+  t += `Puntaje: ${s.score} / ${s.total}  (${s.pct}%)\n`;
+  t += sep + '\n\n';
+  QUESTIONS.forEach((q,i) => {
+    const userAns = answered[i];
+    const ok = userAns === q.correct;
+    t += `PREGUNTA ${i+1} — ${CAT_NAMES[q.cat]}\n`;
+    t += `Resultado: ${ok ? 'CORRECTA' : 'INCORRECTA'}\n\n`;
+    t += stripTags(q.stem) + '\n\n';
+    q.options.forEach((o,j) => {
+      let suffix = '';
+      if(j === q.correct && j === userAns) suffix = '   ← tu respuesta (correcta)';
+      else if(j === q.correct) suffix = '   ← respuesta correcta';
+      else if(j === userAns) suffix = '   ← tu respuesta';
+      t += `   ${LETTERS[j]}. ${o}${suffix}\n`;
+    });
+    t += `\nExplicación: ${stripTags(q.explain)}\n\n${dash}\n\n`;
+  });
+  return t;
+}
+
+document.getElementById('openReportBtn').addEventListener('click', () => {
+  const html = buildStandaloneHtml();
+  let win = null;
+  try { win = window.open('', '_blank'); } catch(e){ win = null; }
+  if(win){
+    try{
+      win.document.open();
+      win.document.write(html);
+      win.document.close();
+      return;
+    } catch(e) { }
+  }
+  try{
+    const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000);
+    return;
+  } catch(e) { }
+  alert('Canvas está bloqueando la apertura de ventanas. Usa "Copiar al portapapeles" o imprime esta página con Ctrl/⌘ + P: sólo se imprimirá el reporte.');
+});
+
+document.getElementById('copyReportBtn').addEventListener('click', async () => {
+  const txt = buildPlainText();
+  const status = document.getElementById('copyStatus');
+  let ok = false;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    try { await navigator.clipboard.writeText(txt); ok = true; } catch(e){ ok = false; }
+  }
+  if(!ok){
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position='fixed'; ta.style.top='-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    ta.remove();
+  }
+  if(ok){
+    status.textContent = '¡Copiado! Pégalo en Word o Google Docs.';
+    status.classList.add('show');
+    setTimeout(() => status.classList.remove('show'), 3500);
+  } else {
+    alert('No fue posible copiar automáticamente. Selecciona el reporte que aparece abajo y copia con Ctrl/⌘ + C.');
+  }
+});
+
+document.getElementById('downloadReportBtn').addEventListener('click', () => {
+  const s = reportStats();
+  const safeName = s.name.replace(/[^a-zA-Z0-9áéíóúñÁÉÍÓÚÑ _-]/g,'').replace(/\s+/g,'_') || 'reporte';
+  const filename = `reporte_PrimerPrincipio_${safeName}.html`;
+  const html = buildStandaloneHtml();
+  try{
+    const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 2000);
+  } catch(e){
+    alert('Canvas bloqueó la descarga. Usa "Abrir reporte en nueva pestaña" o "Copiar al portapapeles".');
+  }
+});
+
+render();
+updateProgress();
+</script>
+</body>
+</html>
