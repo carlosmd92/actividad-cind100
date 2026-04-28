@@ -3,86 +3,168 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Actividades Termodinámica S9</title>
+    <title>Termodinámica S9 - UNAB</title>
     <style>
         :root {
-            --bg: #f5f7fa;
+            --sidebar-width: 280px;
+            --primary: #5d2f92;
+            --primary-light: #f4effa;
             --text: #2d3436;
-            --accent: #0984e3;
-            --card-bg: #ffffff;
+            --bg: #f8f9fa;
+            --border: #e3e1ea;
         }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
+
+        body, html {
             margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden; /* Evita scroll doble */
         }
-        .container {
-            width: 100%;
-            max-width: 500px;
-            padding: 20px;
-            text-align: center;
+
+        /* Estructura Principal */
+        .layout {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
         }
-        h1 {
-            font-weight: 300;
-            font-size: 1.8rem;
-            margin-bottom: 30px;
-        }
-        .menu {
+
+        /* Menú Lateral */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: white;
+            border-right: 1px solid var(--border);
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.03);
+            z-index: 10;
         }
-        .btn {
-            background: var(--card-bg);
-            padding: 20px;
-            border-radius: 10px;
-            text-decoration: none;
+
+        .sidebar-header {
+            padding: 30px 20px;
+            background: linear-gradient(135deg, var(--primary), #8a4fb8);
+            color: white;
+        }
+
+        .sidebar-header h1 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .sidebar-header p {
+            margin: 5px 0 0 0;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .nav-menu {
+            flex: 1;
+            padding: 20px 0;
+            overflow-y: auto;
+        }
+
+        .nav-item {
+            display: block;
+            padding: 15px 20px;
             color: var(--text);
-            font-weight: 500;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-decoration: none;
+            font-size: 0.95rem;
+            border-left: 4px solid transparent;
             transition: all 0.2s;
-            border: 1px solid transparent;
+            cursor: pointer;
         }
-        .btn:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent);
-            color: var(--accent);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+
+        .nav-item:hover {
+            background-color: var(--primary-light);
+            color: var(--primary);
         }
-        .tag {
+
+        .nav-item.active {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border-left-color: var(--primary);
+            font-weight: 600;
+        }
+
+        .nav-item .tag {
             display: block;
             font-size: 0.7rem;
             text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 5px;
-            letter-spacing: 1px;
-        }
-        footer {
-            margin-top: 40px;
-            font-size: 0.8rem;
             opacity: 0.6;
+            margin-bottom: 4px;
+        }
+
+        /* Área de Contenido */
+        .main-content {
+            flex: 1;
+            background-color: var(--bg);
+            position: relative;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* Footer del Menú */
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            font-size: 0.75rem;
+            color: #b2bec3;
+            text-align: center;
+        }
+
+        /* Responsivo básico */
+        @media (max-width: 768px) {
+            .sidebar { width: 200px; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Procesos Industriales</h1>
-        <div class="menu">
-            <a href="actividad_s9_BE%20Sistemas%20Cerrados%20I.html" class="btn">
-                <span class="tag">Actividad 1</span>
-                Balance de Energía: Del Razonamiento al Cálculo
-            </a>
-            <a href="actividad_s9_BE%20Sistemas%20Cerrados%20II.html" class="btn">
-                <span class="tag">Actividad 2</span>
-                Balance de Energía: Ejemplos Guiados
-            </a>
-        </div>
-        <footer>Semana 9 &middot; UNAB</footer>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>Termodinámica</h1>
+                <p>Procesos Industriales S9</p>
+            </div>
+            
+            <nav class="nav-menu">
+                <a class="nav-item active" onclick="loadActivity(this, 'actividad_s9_BE Sistemas Cerrados I.html')">
+                    <span class="tag">Actividad 1</span>
+                    Razonamiento y Cálculo
+                </a>
+                <a class="nav-item" onclick="loadActivity(this, 'actividad_s9_BE Sistemas Cerrados II.html')">
+                    <span class="tag">Actividad 2</span>
+                    Ejemplos Guiados 1 y 2
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                Semana 9 &bull; UNAB
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <iframe id="contentFrame" src="actividad_s9_BE Sistemas Cerrados I.html"></iframe>
+        </main>
     </div>
+
+    <script>
+        function loadActivity(element, url) {
+            // Cambiar el src del iframe
+            document.getElementById('contentFrame').src = url;
+
+            // Actualizar estado visual del menú
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+    </script>
 </body>
 </html>
